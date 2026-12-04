@@ -1,34 +1,31 @@
-# Contributing to the Project
-[Документ на русском языке](CONTRIBUTING_ru.md)
+<!-- Copyright © 2016-2026 Localzet Group. All rights reserved. -->
 
-We welcome you to our project and thank you for your interest in our code!
+# Contributing
 
-## Getting Started
+[Русская версия](CONTRIBUTING_ru.md)
 
-Before you begin, please familiarize yourself with our rules and guidelines:
+## Before opening a change
 
-- Code of Conduct
-- Code Style Guide
+- Read the [Code of Conduct](CODE_OF_CONDUCT.md) and [Security Policy](SECURITY.md).
+- Keep the package framework independent; `triangle/engine` is intentionally incompatible because it ships the same `Triangle\Exception\` classes.
+- Preserve existing exception class names and inheritance unless the change includes a migration plan.
 
-## How to Contribute
+## Local checks
 
-There are many ways you can contribute to the project:
+```sh
+composer install
+composer validate --strict --no-interaction
+composer test --no-interaction
+find src tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+composer audit --no-interaction --abandoned=report
+```
 
-- Suggest improvements or new features
-- Submit bug fixes
-- Improve documentation
+Use PHP 8.1 or later. Add a regression test when changing behavior. Do not include generated files, `vendor/`, credentials, production data, or unrelated work.
 
-## Creating a Pull Request
+## Pull requests
 
-1. Fork the repository.
-2. Create a new branch.
-3. Make your changes.
-4. Submit a pull request.
+1. Use a focused branch and a Conventional Commit title.
+2. Describe the behavior change and compatibility impact.
+3. Include the relevant test output and note any skipped integration check.
 
-Please ensure that your code adheres to our code style guide and all tests pass.
-
-## Contact
-
-If you have any questions, feel free to reach out to us through the GitHub issues system.
-
-Thank you for your contribution!
+For questions, open a GitHub issue. Report vulnerabilities using [SECURITY.md](SECURITY.md), not a public issue.
