@@ -26,11 +26,11 @@
 
 Опорные файлы: `CONTRIBUTING.md`.
 
-`composer.json`: zorin/tools; runtime ">=7.0".
+`composer.json`: `triangle/exception`; runtime `^8.1`. `triangle/engine` is a declared conflict because both projects currently expose overlapping `Triangle\\Exception\\` classes.
 
-Именованных test/lint/build-скриптов в проверенных JSON-манифестах нет. Перед запуском выбери существующую команду из CI, конфигурации тестов или Makefile; не выдавай предполагаемую команду за проверенную.
+Проверки: `composer validate --strict --no-interaction`, `composer test --no-interaction`, PHP syntax check over `src/` and `tests/`, and `composer audit --no-interaction --abandoned=report`. The GitHub Actions workflow runs the PHP 8.1–8.5 matrix.
 
-Команды выше найдены в манифестах, а не проверены запуском. Перед выполнением прочитай их реализацию, нужные переменные и внешние зависимости. Не запускай нагрузочные, сетевые, deploy/migration-задачи или полный train как обычный smoke test.
+Do not install this package alongside `triangle/engine` unless the class namespace conflict is resolved in a reviewed migration. Do not publish a release until the package's dependencies, GitHub visibility, and CI result have been verified.
 
 ### Ограничения реализации
 
