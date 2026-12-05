@@ -2,7 +2,7 @@
 
 # Changelog
 
-## Unreleased
+## [1.0.0] - 2026-12-05
 
 ### Breaking changes
 
@@ -14,3 +14,5 @@
 - Align Composer licensing with the repository's AGPL-3.0-or-later license and declare PHP and PSR Container requirements.
 - Declare a Composer conflict with `triangle/engine`, which ships overlapping `Triangle\Exception\` class names with a different API.
 - Add bilingual package guides, security/support policies, CI, and hierarchy regression tests.
+
+## [Unreleased]
