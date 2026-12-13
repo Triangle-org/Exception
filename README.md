@@ -4,7 +4,7 @@
 
 [Русская версия](README.ru.md)
 
-Triangle Exception provides typed PHP exceptions for applications in the Triangle ecosystem. The package has no framework runtime dependency and targets PHP 8.1 or later. It is not yet registered on Packagist; the Composer command below becomes available after publication.
+Triangle Exception provides typed PHP exceptions for applications in the Triangle ecosystem. The package has no framework runtime dependency and targets PHP 8.1 or later. Install it from Packagist with the Composer command below.
 
 ## Installation
 
